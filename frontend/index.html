@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SchemeSimplify | Government Scheme Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <div>
+                <h2>SchemeSimplify</h2>
+                <p>Government Scheme Assistant</p>
+            </div>
+        </div>
+
+        <div class="menu-label">MENU</div>
+
+        <nav>
+            <a href="#" class="nav-link active" data-page="dashboard">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#" class="nav-link" data-page="upload">
+                <span>⇧</span> Upload Documents
+            </a>
+
+            <a href="#" class="nav-link" data-page="profile">
+                <span>♙</span> My Profile
+            </a>
+
+            <a href="#" class="nav-link" data-page="schemes">
+                <span>▤</span> Recommended Schemes
+            </a>
+
+            <a href="#" class="nav-link" data-page="about">
+                <span>ⓘ</span> About
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <div class="help-icon">?</div>
+                <h3>Need Help?</h3>
+                <p>Discover government schemes that match your profile.</p>
+                <button onclick="showPage('about')">Learn More</button>
+            </div>
+
+            <div class="sidebar-footer">
+                <span>SchemeSimplify v1.0</span>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h2 id="page-heading">Dashboard</h2>
+                <p id="page-subheading">Discover government benefits made simple.</p>
+            </div>
+
+            <div class="topbar-right">
+                <div class="status-badge">
+                    <span class="status-dot"></span>
+                    AI Assistant
+                </div>
+
+                <div class="user-avatar">U</div>
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
+
+        <section class="page active" id="dashboard">
+
+            <div class="welcome-banner">
+
+                <div class="welcome-content">
+                    <span class="welcome-tag">YOUR PERSONAL SCHEME ASSISTANT</span>
+
+                    <h1>Discover Benefits.<br>Unlock Opportunities.</h1>
+
+                    <p>
+                        Upload your documents and let SchemeSimplify
+                        discover government schemes that may match your eligibility.
+                    </p>
+
+                    <button class="primary-button" onclick="showPage('upload')">
+                        Get Started <span>→</span>
+                    </button>
+                </div>
+
+                <div class="welcome-illustration">
+                    <div class="illustration-circle">
+                        <div class="illustration-document">
+                            <span>✓</span>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                        <div class="floating-star">✦</div>
+                        <div class="floating-check">✓</div>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="section-heading">
+                <div>
+                    <h2>Your Journey</h2>
+                    <p>Three simple steps to discover suitable schemes.</p>
+                </div>
+            </div>
+
+
+            <div class="steps-grid">
+
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <div class="step-icon purple">⇧</div>
+                    <h3>Upload Documents</h3>
+                    <p>Upload supporting documents such as income certificates and other records.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <div class="step-icon blue">✧</div>
+                    <h3>AI Analysis</h3>
+                    <p>Extract important information and analyze your profile.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <div class="step-icon green">✓</div>
+                    <h3>Find Schemes</h3>
+                    <p>Explore potentially suitable government schemes and their benefits.</p>
+                </div>
+
+            </div>
+
+
+            <div class="section-heading">
+                <div>
+                    <h2>Quick Actions</h2>
+                    <p>Continue exploring SchemeSimplify.</p>
+                </div>
+            </div>
+
+
+            <div class="quick-grid">
+
+                <div class="quick-card" onclick="showPage('upload')">
+                    <div class="quick-icon">📄</div>
+                    <div>
+                        <h3>Upload Documents</h3>
+                        <p>Start your eligibility assessment.</p>
+                    </div>
+                    <span>→</span>
+                </div>
+
+                <div class="quick-card" onclick="showPage('schemes')">
+                    <div class="quick-icon">🏛️</div>
+                    <div>
+                        <h3>Explore Schemes</h3>
+                        <p>View available government schemes.</p>
+                    </div>
+                    <span>→</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DOCUMENT UPLOAD -->
+
+        <section class="page" id="upload">
+
+            <div class="page-intro">
+                <h1>Upload Your Documents</h1>
+                <p>Upload supporting documents to help us understand your eligibility.</p>
+            </div>
+
+            <div class="upload-container">
+
+                <div class="upload-box" id="drop-zone">
+
+                    <div class="upload-symbol">⇧</div>
+
+                    <h2>Drag and drop your documents</h2>
+
+                    <p>or browse files from your device</p>
+
+                    <label for="file-input" class="browse-button">
+                        Browse Files
+                    </label>
+
+                    <input
+                        type="file"
+                        id="file-input"
+                        accept=".pdf"
+                        multiple
+                        hidden
+                    >
+
+                    <div class="file-support">
+                        Supported formats: PDF, PNG, JPG, JPEG
+                    </div>
+
+                </div>
+
+
+                <div class="selected-files">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Selected Documents</h2>
+                            <p id="file-count">No documents selected</p>
+                        </div>
+                    </div>
+
+                    <div id="file-list">
+                        <div class="empty-state">
+                            Your selected documents will appear here.
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="privacy-note">
+                    <span>🔒</span>
+                    <div>
+                        <strong>Your privacy matters</strong>
+                        <p>Only upload documents you are authorized to share. Use fictional or redacted documents during testing.</p>
+                    </div>
+                </div>
+
+
+                <button class="primary-button analyze-button" id="analyze-btn" disabled>
+                    Analyze Documents →
+                </button>
+
+                <div id="upload-message" class="message"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROFILE -->
+
+        <section class="page" id="profile">
+
+            <div class="page-intro">
+                <h1>Extracted Citizen Profile</h1>
+                <p>Information identified from your uploaded supporting documents.</p>
+            </div>
+
+            <div class="profile-card">
+
+                <div class="profile-header">
+                    <div class="profile-avatar">♙</div>
+
+                    <div>
+                        <h2 id="profile-name">No profile available</h2>
+                        <p>Document-based citizen profile</p>
+                    </div>
+                </div>
+
+                <div class="profile-grid">
+
+                    <div class="profile-field">
+                        <span>Date of Birth</span>
+                        <strong id="profile-dob">Not available</strong>
+                    </div>
+
+                    <div class="profile-field">
+                        <span>Age</span>
+                        <strong id="profile-age">Not available</strong>
+                    </div>
+
+                    <div class="profile-field">
+                        <span>Annual Family Income</span>
+                        <strong id="profile-income">Not available</strong>
+                    </div>
+
+                    <div class="profile-field">
+                        <span>State</span>
+                        <strong id="profile-state">Not available</strong>
+                    </div>
+
+                    <div class="profile-field">
+                        <span>Document Types</span>
+                        <strong id="profile-documents">Not available</strong>
+                    </div>
+
+                </div>
+
+                <div class="missing-info">
+                    <h3>Missing Information</h3>
+                    <div id="missing-information">
+                        No information loaded.
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECOMMENDATIONS -->
+
+        <section class="page" id="schemes">
+
+            <div class="page-intro">
+                <h1>Recommended Government Schemes</h1>
+                <p>Explore schemes based on your extracted profile and eligibility assessment.</p>
+            </div>
+
+            <div class="recommendation-summary">
+
+                <div>
+                    <span>Potentially Eligible</span>
+                    <h2 id="eligible-count">0</h2>
+                </div>
+
+                <div>
+                    <span>More Information Required</span>
+                    <h2 id="more-info-count">0</h2>
+                </div>
+
+                <div>
+                    <span>Needs Manual Review</span>
+                    <h2 id="review-count">0</h2>
+                </div>
+
+            </div>
+
+
+            <div class="filter-bar">
+
+                <input
+                    type="text"
+                    id="search-schemes"
+                    placeholder="Search government schemes..."
+                >
+
+                <select id="status-filter">
+                    <option value="all">All Statuses</option>
+                    <option value="Potentially Eligible">Potentially Eligible</option>
+                    <option value="More Information Required">More Information Required</option>
+                    <option value="Needs Manual Review">Needs Manual Review</option>
+                    <option value="Not Matching">Not Matching</option>
+                </select>
+
+            </div>
+
+
+            <div id="scheme-list" class="scheme-grid">
+
+                <div class="empty-state">
+                    Upload documents and analyze your profile to view recommendations.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT -->
+
+        <section class="page" id="about">
+
+            <div class="page-intro">
+                <h1>About SchemeSimplify</h1>
+                <p>Making government scheme discovery easier and more accessible.</p>
+            </div>
+
+            <div class="about-card">
+
+                <div class="about-icon">✦</div>
+
+                <h2>Making Government Benefits Accessible</h2>
+
+                <p>
+                    SchemeSimplify is an AI-powered government scheme discovery
+                    and eligibility assessment platform. It helps citizens
+                    identify potentially relevant government schemes using
+                    information extracted from their supporting documents.
+                </p>
+
+                <h3>Our Main Features</h3>
+
+                <ul>
+                    <li>Document-based citizen profile extraction.</li>
+                    <li>Automatic document classification.</li>
+                    <li>Government scheme discovery.</li>
+                    <li>Eligibility condition analysis.</li>
+                    <li>Explanation of missing information.</li>
+                    <li>Scheme benefits and application guidance.</li>
+                </ul>
+
+                <div class="disclaimer">
+                    <strong>Important Disclaimer</strong>
+                    <p>
+                        SchemeSimplify provides preliminary eligibility assessments
+                        and information. It does not guarantee eligibility,
+                        official approval or financial assistance. Final decisions
+                        are made by the respective government authorities.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            <p>© 2026 SchemeSimplify. Making government schemes easier to discover.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
